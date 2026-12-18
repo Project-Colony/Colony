@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.5](https://github.com/Project-Colony/Colony/compare/v0.11.4...v0.11.5) (2026-12-18)
+
+
+### Fixes
+
+* **deps:** bump the cargo-minor group across 1 directory with 54 updates ([#121](https://github.com/Project-Colony/Colony/issues/121)) ([15f351a](https://github.com/Project-Colony/Colony/commit/15f351ad9d81a5f81b7c835a71188c5d96ce5f55))
+
 ## [0.11.4](https://github.com/Project-Colony/Colony/compare/v0.11.3...v0.11.4) (2026-11-24)
 
 

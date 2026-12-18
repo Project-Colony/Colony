@@ -617,7 +617,7 @@ dependencies = [
 
 [[package]]
 name = "colony"
-version = "0.11.4"
+version = "0.11.5"
 dependencies = [
  "anyhow",
  "apple-native-keyring-store",
