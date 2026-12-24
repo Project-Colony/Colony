@@ -6,7 +6,7 @@ use crate::github::{self, ColonyRepo};
 use crate::message::Message;
 use crate::state::{capitalize_platform, App, DetailTab};
 use crate::ui::glyph_label;
-use crate::ui::theme::Palette;
+use crate::ui::theme::{self, Palette};
 
 /// Custom markdown viewer: same defaults as iced, minus the internal
 /// horizontal `scrollable` that iced wraps around code blocks. That inner
@@ -117,8 +117,9 @@ impl App {
                         };
                         button::Style {
                             background: Some(bg.into()),
+                            // In some themes the text and the accent are one colour.
                             text_color: if is_selected {
-                                Palette::TEXT_PRIMARY()
+                                theme::contrast_on(Palette::ACCENT())
                             } else {
                                 Palette::TEXT_MUTED()
                             },
