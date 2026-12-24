@@ -60,7 +60,7 @@ impl App {
 
     /// Decode any cached app icons that aren't yet in memory into image handles,
     /// keyed by repo name. Runs when repos load; cheap and idempotent (skips
-    /// repos already decoded). Repos without a cached icon keep the hexagon.
+    /// repos already decoded). Repos without a cached icon keep the disc.
     pub fn reload_app_icons(&mut self) {
         let names: Vec<String> = self
             .colony_repos()

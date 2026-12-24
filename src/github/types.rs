@@ -35,7 +35,7 @@ pub struct ColonyManifest {
     pub release_files: HashMap<String, ReleaseFileEntry>,
     /// Optional path (relative to the repo root) to a square PNG app icon shown
     /// in the Colony grid. When absent, Colony probes a conventional `icon.png`
-    /// at the repo root, then falls back to the tinted category hexagon.
+    /// at the repo root, then falls back to the tinted category disc.
     #[serde(default)]
     pub icon: Option<String>,
     /// When true, every release asset MUST ship a valid `<asset>.sig`

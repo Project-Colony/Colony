@@ -166,7 +166,7 @@ Colony shows a per-app icon in the grid. It is resolved, in order:
 
 1. The `icon` manifest field: a path relative to the repo root (e.g. `"assets/icons/icon.png"`), fetched from the repo like the README.
 2. If `icon` is absent, a conventional **`icon.png`** at the repo root.
-3. If neither exists, Colony draws a generated category tile (a tinted hexagon with the category glyph).
+3. If neither exists, Colony draws a generated category tile (a tinted disc with the category glyph).
 
 The icon is fetched once and cached on disk (`<cache>/repo-icons/<repo>/icon.png`), decoded to an image, and rendered at a fixed ~54 px tile.
 

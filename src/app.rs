@@ -178,7 +178,7 @@ impl App {
         };
 
         // Cached catalog repos may have icons already on disk: decode them now
-        // so the offline/pre-fetch grid is not a wall of fallback hexagons.
+        // so the offline/pre-fetch grid is not a wall of fallback discs.
         app.reload_app_icons();
         app.refresh_install_status();
 
