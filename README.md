@@ -19,7 +19,7 @@ on Linux, Windows and macOS.
 
 <div align="center">
 
-<img src="assets/screenshots/window.webp" width="880" alt="Colony's window with the list of apps, cut in four leaning slices, each one in another theme">
+<img src="assets/screenshots/window.webp" width="880" alt="Colony's window: the categories in a sidebar, a search field, and one card per app with its icon, what it does, its platforms and whether it is installed">
 
 </div>
 
