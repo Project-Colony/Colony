@@ -117,7 +117,7 @@ Signature and checksum siblings (`.sig`, `.sha256`, `.yml`, ...) are never match
 | `platforms` | `string[]` | no | Supported platforms. Values: `"windows"`, `"linux"`, `"macos"` (Apple Silicon), `"macos-x86"` (Intel). Auto-detected if omitted. |
 | `releaseFiles` | `object` | no | Map of platform → release entry. Each key is a platform. Auto-detected if omitted. |
 | `icon` | `string` | no | Path (relative to the repo root) to a square **PNG** app icon shown in the Colony grid. See [App icon](#app-icon). |
-| `signed` | `boolean` | no | When `true`, every release asset MUST ship a valid `<asset>.sig`; a missing signature aborts the install instead of falling back to the legacy unsigned path. Defaults to `false`. See [Signed releases](#signed-releases). |
+| `signed` | `boolean` | no | When `true`, every release asset MUST ship a valid `<asset>.sig`; a missing signature aborts the install instead of falling back to the legacy unsigned path. Defaults to `false`. See [Release signing](../internals/release-signing.md). |
 
 ### `releaseFiles` entry fields
 
