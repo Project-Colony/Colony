@@ -16,7 +16,7 @@ use crate::ui::theme::{self, Palette};
 const HEX_FILLED: &str = "\u{f02d8}";
 
 /// One-line card summary from a repo description: skip Markdown headings, blank
-/// lines and badge rows, take the first real sentence line (README first lines
+/// lines, badge rows and the HTML that centres a README's header, take the first real sentence line (README first lines
 /// are often just "# ProjectName"), and strip light inline Markdown so the card
 /// shows plain prose, not `**bold**` / `[text](url)`.
 fn card_summary(desc: &str) -> String {
@@ -24,7 +24,11 @@ fn card_summary(desc: &str) -> String {
         .lines()
         .map(|l| l.trim())
         .find(|l| {
-            !l.is_empty() && !l.starts_with('#') && !l.starts_with("![") && !l.starts_with("[![")
+            !l.is_empty()
+                && !l.starts_with('#')
+                && !l.starts_with('<')
+                && !l.starts_with("![")
+                && !l.starts_with("[![")
         })
         .unwrap_or("");
     strip_inline_markdown(line)
@@ -583,9 +587,12 @@ impl App {
             container(text("")).into()
         } else {
             container(
+                // One line, cut at the edge: a wrapped second line would show
+                // only the top of its letters.
                 text(summary)
                     .size(sz(12))
                     .font(ui_font())
+                    .wrapping(iced::widget::text::Wrapping::None)
                     .color(Palette::TEXT_SECONDARY()),
             )
             .width(Fill)
@@ -760,5 +767,20 @@ impl App {
 
         let selected = self.keyboard_cursor.as_deref() == Some(&format!("app:{}", app.name));
         self.cell_shell_static(content.into(), tint, selected)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::card_summary;
+
+    #[test]
+    fn a_centred_header_is_not_the_summary() {
+        let readme = "<div align=\"center\">\n\n<picture>\n  <img src=\"logo.png\" alt=\"Shift\">\n</picture>\n\n\
+                      # Shift\n\n[![License](https://img.shields.io/x)](LICENSE)\n\n\
+                      **A fast, local image viewer.**\n\n</div>\n\nMore text.";
+        assert_eq!(card_summary(readme), "A fast, local image viewer.");
+        assert_eq!(card_summary("Plain `text` first."), "Plain text first.");
+        assert_eq!(card_summary("<div>\n</div>"), "");
     }
 }
