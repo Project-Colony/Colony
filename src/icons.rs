@@ -17,3 +17,21 @@ pub fn decode_icon(bytes: &[u8]) -> Option<Handle> {
     let (width, height) = rgba.dimensions();
     Some(Handle::from_rgba(width, height, rgba.into_raw()))
 }
+
+/// Colony's own icon, for the title bar and the task bar.
+pub fn window_icon() -> Option<iced::window::Icon> {
+    let png = include_bytes!("../assets/icons/icon.png");
+    let rgba = image::load_from_memory_with_format(png, image::ImageFormat::Png)
+        .ok()?
+        .to_rgba8();
+    let (width, height) = rgba.dimensions();
+    iced::window::icon::from_rgba(rgba.into_raw(), width, height).ok()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn the_window_icon_decodes() {
+        assert!(super::window_icon().is_some());
+    }
+}

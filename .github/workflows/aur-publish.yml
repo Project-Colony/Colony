@@ -65,6 +65,19 @@ jobs:
           echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
           echo "SHA256: ${SHA256}"
 
+      # The package also downloads the icon from the tag and checks its hash.
+      - name: Compute the icon's sha256
+        id: icon
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          gh api "repos/${{ github.repository }}/contents/assets/icons/icon.png?ref=${TAG}" \
+            -H 'Accept: application/vnd.github.raw' > icon.png
+          SHA256=$(sha256sum icon.png | awk '{print $1}')
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+          echo "SHA256: ${SHA256}"
+
       - name: Install SSH key + known_hosts
         env:
           SSH_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
@@ -123,15 +136,15 @@ jobs:
         env:
           PKGVER: ${{ steps.tag.outputs.pkgver }}
           SHA256: ${{ steps.sha.outputs.sha256 }}
+          ICONSHA: ${{ steps.icon.outputs.sha256 }}
           OLDVER: ${{ steps.check.outputs.oldver }}
         run: |
           cd aur-repo
           # Reset pkgrel to 1 because pkgver changed - standard AUR convention.
           sed -i "s/^pkgver=.*/pkgver=${PKGVER}/" PKGBUILD
           sed -i "s/^pkgrel=.*/pkgrel=1/" PKGBUILD
-          # The binary hash lives in its own _binsha variable (the icon's
-          # _iconsha is stable across releases and must not be touched).
           sed -i "s/^_binsha=.*/_binsha='${SHA256}'/" PKGBUILD
+          sed -i "s/^_iconsha=.*/_iconsha='${ICONSHA}'/" PKGBUILD
 
           # .SRCINFO mirrors the PKGBUILD metadata, field by field. The
           # mirroring is the weakness: it only holds while someone adds a sed
@@ -148,9 +161,17 @@ jobs:
           sed -i "s/^\tpkgver = .*/\tpkgver = ${PKGVER}/" .SRCINFO
           sed -i "s/^\tpkgrel = .*/\tpkgrel = 1/" .SRCINFO
           sed -i "s|${OLDVER//./\\.}|${PKGVER}|g" .SRCINFO
-          # Only the FIRST sha256sums line is the binary's; the second is the
-          # stable icon hash.
-          sed -i "0,/^\tsha256sums = .*/s//\tsha256sums = ${SHA256}/" .SRCINFO
+          # The first sha256sums line is the binary's, the second the icon's.
+          awk -v bin="$SHA256" -v icon="$ICONSHA" \
+            '/^\tsha256sums = / { $0 = "\tsha256sums = " (++n == 1 ? bin : icon) } { print }' \
+            .SRCINFO > .SRCINFO.new
+          mv .SRCINFO.new .SRCINFO
+          for sum in "$SHA256" "$ICONSHA"; do
+            if ! grep -q "$sum" PKGBUILD || ! grep -q "$sum" .SRCINFO; then
+              echo "::error::${sum} did not reach both PKGBUILD and .SRCINFO"
+              exit 1
+            fi
+          done
 
           if grep -n "${OLDVER//./\\.}" .SRCINFO; then
             echo "::error::.SRCINFO still mentions ${OLDVER} after the bump to ${PKGVER} (lines above)"
