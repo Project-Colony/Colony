@@ -38,7 +38,7 @@ create a matching `~/.local/share/applications/colony.desktop` so your desktop's
 launcher picks it up (the AUR packages install this file for you).
 
 To check the download against its signature first, follow
-[Code signing policy](../../README.md#code-signing-policy) in the README.
+[Verifying a signature by hand](../internals/release-signing.md#verifying-a-signature-by-hand).
 
 ### Windows
 
@@ -62,24 +62,9 @@ xattr -d com.apple.quarantine colony-macos   # remove the Gatekeeper quarantine
 ## 2. First launch: the main interface
 
 When you open Colony for the first time, a short guided tour points at each
-part of the window. It looks like this:
+part of the window. It looks like this, here in the Favorites section:
 
-```
-┌─────────────┬──────────────────────────────────────────┐
-│  Colony     │  Search...                               │
-│             │                                          │
-│  All        │   ┌────────┐ ┌────────┐ ┌────────┐       │
-│  Favorites  │   │ App 1  │ │ App 2  │ │ App 3  │       │
-│  Linux      │   └────────┘ └────────┘ └────────┘       │
-│  Develop.   │                                          │
-│  Graphics   │   ┌────────┐ ┌────────┐ ┌────────┐       │
-│  Network    │   │ App 4  │ │ App 5  │ │ App 6  │       │
-│  ...        │   └────────┘ └────────┘ └────────┘       │
-│             │                                          │
-│  GitHub     │                                          │
-│  Rescan     │                                          │
-└─────────────┴──────────────────────────────────────────┘
-```
+<img src="../../assets/screenshots/favorites.webp" width="880" alt="Colony's window: the sections in a sidebar on the left, and on the right a search field above one card per app, with its icon, summary, category, platforms and whether it is installed">
 
 - **Colony**: the name at the top of the sidebar opens Preferences: General,
   Appearance, Accessibility, Storage, Shortcuts and About. Click it again, or

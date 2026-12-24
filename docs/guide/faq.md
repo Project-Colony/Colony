@@ -16,7 +16,7 @@ Linux x86_64, Windows x86_64, macOS ARM (Apple Silicon), macOS x86_64 (Intel). A
 
 ### Why another launcher?
 
-Two reasons: (1) gather the small Rust-native Project-Colony apps behind one install-and-forget entry point, (2) distribute those apps without forcing each one through package managers, Flatpak, or the Microsoft Store. The full pitch is in the [README](../../README.md#why-colony).
+Two reasons: (1) gather the small Rust-native Project-Colony apps behind one install-and-forget entry point, (2) distribute those apps without forcing each one through package managers, Flatpak, or the Microsoft Store. More in [why Colony exists](../project/why-colony.md).
 
 ---
 

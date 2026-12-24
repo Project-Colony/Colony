@@ -224,6 +224,22 @@ The test `any_trusted_key_verifies_and_an_untrusted_one_does_not` in
 never does. It also asserts the list is length 1, so starting a rotation
 requires deliberately updating that assertion.
 
+## When SignPath signs the Windows build
+
+SignPath does not sign Colony's Windows build yet. Once it does, that is once
+`signpath-project-slug` is set in `.github/workflows/release.yml`, add this to
+the README's `## Code signing policy`. Before that it would promise a signature
+the `.exe` does not carry.
+
+```markdown
+Windows releases are also Authenticode-signed. Free code signing provided by
+[SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [MotherSphere](https://github.com/MotherSphere)
+- Approvers: [MotherSphere](https://github.com/MotherSphere)
+```
+
 ## Verifying a signature by hand
 
 With OpenSSL 3 and the public key:

@@ -73,7 +73,7 @@ fn mix(a: iced::Color, b: iced::Color, t: f32) -> iced::Color {
 
 #[cfg(test)]
 mod doc_parity_tests {
-    /// Five documents state the family and palette counts, and nothing kept
+    /// Six documents state the family and palette counts, and nothing kept
     /// them true: they said 24 families when there were 25, and the Stellar
     /// Blade family (five variants) was missing from the README's table
     /// altogether. Adding a palette should fail here, not go unnoticed.
@@ -91,13 +91,14 @@ mod doc_parity_tests {
 
         assert_eq!(
             families, 26,
-            "the docs say 26 theme families; colony-ui ships {families}. Update README.md \
-             (including its table of family names), docs/guide/faq.md, \
-             docs/guide/tutorial.md, docs/internals/architecture.md and CONTRIBUTING.md."
+            "the docs say 26 theme families; colony-ui ships {families}. Update README.md, \
+             docs/guide/themes.md (including its table of family names), \
+             docs/guide/faq.md, docs/guide/tutorial.md, docs/internals/architecture.md \
+             and CONTRIBUTING.md."
         );
         assert_eq!(
             palettes, 59,
-            "the docs say 59 palettes; colony-ui ships {palettes}. Update the same five documents."
+            "the docs say 59 palettes; colony-ui ships {palettes}. Update the same six documents."
         );
     }
 }
