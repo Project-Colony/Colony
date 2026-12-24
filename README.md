@@ -17,69 +17,85 @@ on Linux, Windows and macOS.
 
 </div>
 
-[Project Colony](https://github.com/Project-Colony) makes small desktop programs,
-each in its own GitHub repository with its own releases. Colony lists them all,
-installs the file made for your system and tells you when a newer version is out.
-When an app publishes a signature, Colony checks it before installing. The
-applications already on your computer are in the same list, ready to launch. You
-need no account.
-
-> [!NOTE]
-> Colony is developed and used on Linux. The Windows and macOS builds install,
-> update and launch apps, but are tested far less
-> ([details](docs/guide/install.md#platforms)).
-
 <div align="center">
 
-<img src="assets/screenshots/favorites.webp" width="880" alt="Colony's window: sections in a sidebar, a search field, and one card per app with its icon, what it does, its platforms and whether it is installed">
+<img src="assets/screenshots/window.webp" width="880" alt="Colony's window with the list of apps, cut in four leaning slices, each one in another theme">
 
 </div>
 
-## What it does
+[Project Colony](https://github.com/Project-Colony) makes small desktop programs,
+each in its own repository. Colony brings them together in one window, next to
+the applications already on your computer. You need no account.
 
-| | |
-|---|---|
-| Browse | By category or by search. The page of an app has its README, changelog and licence. |
-| Install | An interrupted download resumes where it stopped. On Linux, the app gets a menu entry. |
-| Update | One app, or all of them at once. Colony also updates itself, and puts the old version back if the swap fails. An AUR install is updated with `paru -Syu` instead. |
-| Preferences | [59 palettes in 26 theme families](docs/guide/themes.md), text size, high contrast, a dyslexia-friendly font, reduced motion, English and French. |
+<br>
+
+| <img src="assets/screenshots/find.webp" width="284" alt="The list of apps, with the categories and the search field"> | <img src="assets/screenshots/page.webp" width="284" alt="The page of an app, with its README and a button to download it"> | <img src="assets/screenshots/update.webp" width="284" alt="Favourite apps, one with an update ready and three up to date"> |
+|:---|:---|:---|
+| **Find.** By category or by search. New apps show up by themselves. | **Install.** Colony takes the file for your system, and checks its signature if it has one. | **Update.** One app, or all of them at once. Colony updates itself, and goes back if the swap fails. |
+
+<br>
+
+<div align="center">
+
+### Fifty-nine palettes
+
+<a href="docs/guide/themes.md"><img src="https://raw.githubusercontent.com/Project-Colony/.github/main/profile/assets/themes.svg" width="880" alt="The palettes of Colony, each drawn as a small planet in its own colours"></a>
+
+The rest of the interface follows you too: text size, high contrast, a
+dyslexia-friendly font, reduced motion, English and French.
+
+</div>
 
 ## Installation
 
-On Arch Linux, from the AUR:
-
 ```sh
-paru -S colony-bin    # the released binary
-paru -S colony-git    # or the latest commit, built on your machine
+paru -S colony-bin
 ```
 
-Elsewhere, take one file from the
-[latest release](https://github.com/Project-Colony/Colony/releases/latest). There
-is no installer, the file is the program.
+That is all on Arch Linux. Elsewhere, take the file for your system. There is no
+installer, the file is the program.
 
-| System | File |
-|---|---|
-| Linux, x86_64 (glibc 2.39 or newer) | `colony-linux` |
-| Windows, x86_64 | `colony-windows.exe` |
-| macOS, Apple Silicon | `colony-macos` |
-| macOS, Intel | `colony-macos-x86` |
+[![Linux](https://img.shields.io/badge/Linux-download-c08a3e?style=for-the-badge)](https://github.com/Project-Colony/Colony/releases/latest/download/colony-linux)
+[![Windows](https://img.shields.io/badge/Windows-download-c08a3e?style=for-the-badge)](https://github.com/Project-Colony/Colony/releases/latest/download/colony-windows.exe)
+[![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-c08a3e?style=for-the-badge)](https://github.com/Project-Colony/Colony/releases/latest/download/colony-macos)
+[![macOS](https://img.shields.io/badge/macOS-Intel-c08a3e?style=for-the-badge)](https://github.com/Project-Colony/Colony/releases/latest/download/colony-macos-x86)
+
+<details>
+<summary>Before the first start, and other ways to install</summary>
+
+<br>
+
+On Linux and macOS, make the file executable. macOS also has to forget that it
+came from the internet:
 
 ```sh
+chmod +x colony-linux && ./colony-linux
 xattr -d com.apple.quarantine colony-macos    # on macOS only
-chmod +x colony-linux && ./colony-linux       # on Linux and macOS, with your file's name
 ```
 
-From source: `cargo build --release`, with Rust 1.100 or newer and a C compiler.
+The Linux file needs glibc 2.39 or newer. Colony is developed and used on Linux;
+the Windows and macOS builds are tested far less.
+
+`paru -S colony-git` builds the latest commit, and so does `cargo build --release`
+in a clone, with Rust 1.100 or newer and a C compiler. An AUR install is updated
+with `paru -Syu`. More in [Installing Colony](docs/guide/install.md).
+
+</details>
 
 ## Documentation
 
-- [Tutorial, from the download to a first app](docs/guide/tutorial.md)
-- [Installing, building from source, and what works on each platform](docs/guide/install.md)
-- [Questions about files, sign-in, updates and problems](docs/guide/faq.md)
-- [Adding your app to Colony](CONTRIBUTING.md#adding-your-app-to-colony)
-- [Every page](docs/README.md)
+[Tutorial](docs/guide/tutorial.md) | [Installing](docs/guide/install.md) | [Questions and problems](docs/guide/faq.md) | [Adding your app](CONTRIBUTING.md#adding-your-app-to-colony) | [Every page](docs/README.md)
 
 ## Code signing policy
+
+Every release file is signed in CI with the key of the Project Colony
+organisation, and Colony checks that signature before it updates itself. You can
+[check a download yourself](docs/internals/release-signing.md#verifying-a-signature-by-hand).
+
+<details>
+<summary>What is signed, and what Colony accepts</summary>
+
+<br>
 
 The Project Colony organisation signs every release file in CI, never on a
 developer's machine, and the jobs that compile Colony never see the private key.
@@ -97,10 +113,17 @@ the project.
 built and signed, and gives the public key and the OpenSSL commands to
 [check a download yourself](docs/internals/release-signing.md#verifying-a-signature-by-hand).
 
+</details>
+
 ## Privacy
 
 Colony talks to GitHub and to no other server. It has no telemetry, no analytics
 and no crash reporting.
+
+<details>
+<summary>What it asks GitHub for, and what stays on your machine</summary>
+
+<br>
 
 | When | What it asks GitHub for |
 |---|---|
@@ -114,6 +137,8 @@ Nothing from your settings or files is sent. Preferences, caches, the log and
 the installed apps stay on your machine. The token is kept in the system's
 credential store or, when that is unavailable, in a file only your user can
 read. Every request and every path: [docs/guide/privacy.md](docs/guide/privacy.md).
+
+</details>
 
 ## License
 

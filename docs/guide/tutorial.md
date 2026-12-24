@@ -64,7 +64,7 @@ xattr -d com.apple.quarantine colony-macos   # remove the Gatekeeper quarantine
 When you open Colony for the first time, a short guided tour points at each
 part of the window. It looks like this, here in the Favorites section:
 
-<img src="../../assets/screenshots/favorites.webp" width="880" alt="Colony's window: the sections in a sidebar on the left, and on the right a search field above one card per app, with its icon, summary, category, platforms and whether it is installed">
+<img src="../../assets/screenshots/update.webp" width="880" alt="Colony's window: the sections in a sidebar on the left, and on the right a search field above one card per app, with its icon, summary, category, platforms and whether it is installed">
 
 - **Colony**: the name at the top of the sidebar opens Preferences: General,
   Appearance, Accessibility, Storage, Shortcuts and About. Click it again, or
