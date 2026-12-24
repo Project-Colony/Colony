@@ -10,7 +10,7 @@ use iced::widget::image::Handle;
 
 /// Decode PNG bytes into an iced RGBA image handle. Returns `None` on any
 /// decode error (unsupported/corrupt file) so the caller falls back to the
-/// hexagon tile.
+/// tinted disc.
 pub fn decode_icon(bytes: &[u8]) -> Option<Handle> {
     let decoded = image::load_from_memory_with_format(bytes, image::ImageFormat::Png).ok()?;
     let rgba = decoded.to_rgba8();

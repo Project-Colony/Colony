@@ -163,7 +163,7 @@ pub struct App {
     pub next_notification_id: u64,
     /// Decoded per-app icons (repo_name -> iced image handle), built from the
     /// on-disk icon cache when repos load. Runtime-only, never serialized. Cards
-    /// fall back to the tinted category hexagon when a repo has no icon.
+    /// fall back to the tinted category disc when a repo has no icon.
     pub app_icons: std::collections::HashMap<String, iced::widget::image::Handle>,
     // Download progress
     pub download_progress: Option<(String, f32)>, // (filename, 0.0..1.0)

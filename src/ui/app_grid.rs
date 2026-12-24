@@ -1,7 +1,5 @@
 use colony_ui::{fonts, sz, ui_font, ui_font_medium};
-use iced::widget::{
-    button, column, container, row, scrollable, stack, text, text_input, Column, Row,
-};
+use iced::widget::{button, column, container, row, scrollable, text, text_input, Column, Row};
 use iced::{Color, Element, Fill, Length};
 
 use crate::github::ColonyRepo;
@@ -11,9 +9,8 @@ use crate::state::App;
 use crate::ui::glyph_label;
 use crate::ui::theme::{self, Palette};
 
-/// Filled Material-Design hexagon glyph from the embedded Nerd Font - the
-/// Colony "cell" that is the app tile, the brand mark, and the status badge.
-const HEX_FILLED: &str = "\u{f02d8}";
+/// Filled circle from the embedded Nerd Font: the dot in front of a status.
+const DOT: &str = "\u{f111}";
 
 /// One-line card summary from a repo description: skip Markdown headings, blank
 /// lines, badge rows and the HTML that centres a README's header, take the first real sentence line (README first lines
@@ -95,52 +92,34 @@ fn build_card_grid<'a>(cards: Vec<Element<'a, Message>>, cols: usize) -> Column<
 }
 
 impl App {
-    /// Horizontal "cell" cards render as a single-column list: full-width rows
+    /// Horizontal cards render as a single-column list: full-width rows
     /// keep the icon / name / status on one clean vertical rail, and a small
     /// curated catalog reads better as a list than a sparse grid.
     fn grid_columns(_width: f32) -> usize {
         1
     }
 
-    /// The 54px hexagon "cell": a filled hexagon in the app's stable tint, with
-    /// the category glyph centered on top. Both glyphs are centered via the text
-    /// widget's own alignment (width/height Fill + centered) so they co-register
-    /// in the same box. Zero assets - both are embedded font glyphs.
-    fn hex_tile<'a>(&self, tint: Color, glyph: &'static str) -> Element<'a, Message> {
-        use iced::alignment::{Horizontal, Vertical};
-        let fg = theme::contrast_on(tint);
-        let hexagon = text(HEX_FILLED)
-            .size(sz(50))
-            .font(fonts::glyph_font())
-            .color(tint)
-            .width(Fill)
-            .height(Fill)
-            .align_x(Horizontal::Center)
-            .align_y(Vertical::Center);
-        // Render the category glyph in the SAME font as the hexagon (the Nerd
-        // Font carries the FontAwesome glyphs too), so the two share identical
-        // metrics and centre on the exact same point - no manual nudging. Both
-        // use the glyph font, never ui_font(): with the dyslexia font on, that
-        // is OpenDyslexic, which has none of these glyphs.
-        let cat = text(glyph)
-            .size(sz(15))
-            .font(fonts::glyph_font())
-            .color(fg)
-            .width(Fill)
-            .height(Fill)
-            .align_x(Horizontal::Center)
-            .align_y(Vertical::Center);
-        stack![
-            container(hexagon).width(54).height(54),
-            container(cat).width(54).height(54),
-        ]
-        .width(54)
-        .height(54)
-        .into()
+    /// The tile of an app without an icon: a disc in the app's stable tint, with
+    /// the category glyph in its centre.
+    fn disc_tile<'a>(&self, tint: Color, glyph: &'static str) -> Element<'a, Message> {
+        // Font Awesome, not the Nerd Font: there a glyph is wider than its
+        // advance, and would sit to the right of the centre.
+        let glyph = text(glyph)
+            .size(sz(18))
+            .font(fonts::icon_font())
+            .color(theme::contrast_on(tint));
+        let disc = container(glyph)
+            .center(46)
+            .style(move |_theme| container::Style {
+                background: Some(tint.into()),
+                border: iced::Border::default().rounded(23),
+                ..Default::default()
+            });
+        container(disc).center(54).into()
     }
 
     /// The 54x54 card tile: the app's real decoded icon when we have one,
-    /// otherwise the tinted category hexagon. Clones a cheap (Arc-backed) handle
+    /// otherwise the tinted category disc. Clones a cheap (Arc-backed) handle
     /// out of state - never decodes in `view()`.
     fn icon_tile<'a>(
         &self,
@@ -160,7 +139,7 @@ impl App {
             .height(54)
             .into();
         }
-        self.hex_tile(tint, glyph)
+        self.disc_tile(tint, glyph)
     }
 
     /// A quiet metadata pill (category / language / platform).
@@ -215,8 +194,8 @@ impl App {
         let version = cached_version;
         if let Some(new_tag) = self.available_updates.get(&repo.name) {
             let head = row![
-                text(HEX_FILLED)
-                    .size(sz(11))
+                text(DOT)
+                    .size(sz(8))
                     .font(fonts::glyph_font())
                     .color(Palette::WARNING()),
                 text(crate::i18n::t("status_update"))
@@ -240,8 +219,8 @@ impl App {
                 .into()
         } else {
             let head = row![
-                text(HEX_FILLED)
-                    .size(sz(11))
+                text(DOT)
+                    .size(sz(8))
                     .font(fonts::glyph_font())
                     .color(Palette::SUCCESS()),
                 text(crate::i18n::t("status_installed"))
@@ -264,7 +243,7 @@ impl App {
         }
     }
 
-    /// Wrap card content in the shared "cell" shell: a bordered box with a
+    /// Wrap card content in the shared card shell: a bordered box with a
     /// left accent rail in the app's tint (echoing the sidebar's selected item),
     /// plus hover/selected states. `selected` links the grid to the open detail.
     fn cell_shell<'a>(
@@ -689,7 +668,7 @@ impl App {
 
     pub(crate) fn view_app_card(&self, app: &Application) -> Element<'_, Message> {
         let tint = theme::app_tint(&app.name);
-        let tile = self.hex_tile(tint, app.category.glyph());
+        let tile = self.disc_tile(tint, app.category.glyph());
 
         let name = text(app.name.clone())
             .size(sz(15))
