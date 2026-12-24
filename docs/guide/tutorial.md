@@ -146,7 +146,7 @@ it shows is the organisation's public repositories either way.
 
 Colony looks for a new version of itself at every start (unless you turn off
 "Check automatically" in Preferences, General) and whenever you press "Check for
-updates". When one is available, a badge appears at the bottom of the sidebar:
+updates". When one is available, a badge appears at the top of the sidebar:
 click it to download the update, then restart. On an AUR install, `paru -Syu`
 upgrades Colony with the rest of your system instead.
 
