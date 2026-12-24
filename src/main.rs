@@ -111,6 +111,17 @@ pub fn main() -> iced::Result {
         .theme(App::theme)
         .subscription(App::subscription)
         .default_font(colony_ui::ui_font())
-        .window_size((width, height))
+        .window(iced::window::Settings {
+            size: iced::Size::new(width, height),
+            icon: icons::window_icon(),
+            // Wayland has no window icon: the desktop finds it through the
+            // entry of this name, colony.desktop.
+            #[cfg(target_os = "linux")]
+            platform_specific: iced::window::settings::PlatformSpecific {
+                application_id: "colony".into(),
+                ..Default::default()
+            },
+            ..Default::default()
+        })
         .run()
 }
