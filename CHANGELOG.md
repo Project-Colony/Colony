@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.12.0](https://github.com/Project-Colony/Colony/compare/v0.11.5...v0.12.0) (2026-12-25)
+
+
+### Features
+
+* give Colony a new icon and logo ([#123](https://github.com/Project-Colony/Colony/issues/123)) ([a20fe82](https://github.com/Project-Colony/Colony/commit/a20fe822d4c8e2629b585a805c6419dc55805e1f))
+* **ui:** draw discs instead of hexagons, and make summaries and tabs readable ([#126](https://github.com/Project-Colony/Colony/issues/126)) ([45ed049](https://github.com/Project-Colony/Colony/commit/45ed049388b3fc16927ca2e97470075cdc6b437c))
+
+
+### Fixes
+
+* **deps:** bump moxcms from 0.8.1 to 0.8.2 ([#128](https://github.com/Project-Colony/Colony/issues/128)) ([7832eca](https://github.com/Project-Colony/Colony/commit/7832eca5db591cb09af82834e34b7623c25e3343))
+* **deps:** bump the cargo-minor group with 25 updates ([#127](https://github.com/Project-Colony/Colony/issues/127)) ([58ecaeb](https://github.com/Project-Colony/Colony/commit/58ecaeb8489a69e1abf172d57e0511781e122295))
+
+
+### Documentation
+
+* shorten the README and move its long parts to docs/ ([#125](https://github.com/Project-Colony/Colony/issues/125)) ([57faa3a](https://github.com/Project-Colony/Colony/commit/57faa3a9fdf2e67590cb0abe1739703067eaa308))
+
 ## [0.11.5](https://github.com/Project-Colony/Colony/compare/v0.11.4...v0.11.5) (2026-12-18)
 
 
