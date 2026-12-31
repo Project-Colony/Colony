@@ -19,7 +19,10 @@ on Linux, Windows and macOS.
 
 <div align="center">
 
-<img src="assets/screenshots/window.webp" width="880" alt="Colony's window: the categories in a sidebar, a search field, and one card per app with its icon, what it does, its platforms and whether it is installed">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/window.webp">
+  <img src="assets/screenshots/window-light.webp" width="880" alt="Colony's window: the categories in a sidebar, a search field, and one card per app with its icon, what it does, its platforms and whether it is installed">
+</picture>
 
 </div>
 
