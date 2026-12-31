@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.12.1](https://github.com/Project-Colony/Colony/compare/v0.12.0...v0.12.1) (2026-12-31)
+
+
+### Fixes
+
+* **deps:** bump windows-registry from 0.6.1 to 0.101.0 ([#130](https://github.com/Project-Colony/Colony/issues/130)) ([fa4c0cc](https://github.com/Project-Colony/Colony/commit/fa4c0cc4a3074dc4d275da93efef6fbd7ac008c2))
+* **deps:** bump windows-sys from 0.52.0 to 0.59.0 ([#129](https://github.com/Project-Colony/Colony/issues/129)) ([1ff36d0](https://github.com/Project-Colony/Colony/commit/1ff36d0762edf991cdf59af5c1cb54c05a5015f4))
+* open the links inside an app's page ([#133](https://github.com/Project-Colony/Colony/issues/133)) ([7a8275a](https://github.com/Project-Colony/Colony/commit/7a8275a0cbe021e3c98fb043dbf599137ce9e04f))
+* show the whole first sentence of an app's description ([#135](https://github.com/Project-Colony/Colony/issues/135)) ([b58846a](https://github.com/Project-Colony/Colony/commit/b58846a14dd2bfd4db85e975669dd1a32622a03a))
+
 ## [0.12.0](https://github.com/Project-Colony/Colony/compare/v0.11.5...v0.12.0) (2026-12-31)
 
 
