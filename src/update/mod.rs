@@ -380,9 +380,12 @@ impl App {
                 // Single choke point for the three producers of this message
                 // (Markdown link clicks, README badge pills, "View on GitHub"),
                 // two of which carry remote attacker-influenced strings. Only
-                // http(s) may reach the desktop URI opener - see is_web_url.
-                let Some(safe) = crate::download::web_url(&url) else {
-                    tracing::warn!("refusing to open non-http(s) url {url:?}");
+                // http(s) may reach the desktop URI opener - see web_url. A
+                // relative link belongs to the page that is open.
+                let repo = self.active_repo().map(|r| r.html_url.as_str());
+                let link = crate::download::page_link(repo.unwrap_or_default(), &url);
+                let Some(safe) = link else {
+                    tracing::warn!("refusing to open {url:?}: not a web link");
                     return Task::none();
                 };
                 if let Err(err) = open::that(&safe) {
