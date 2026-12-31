@@ -29,9 +29,17 @@ the applications already on your computer. You need no account.
 
 <br>
 
-| <img src="assets/screenshots/find.webp" width="284" alt="The list of apps, with the categories and the search field"> | <img src="assets/screenshots/page.webp" width="284" alt="The page of an app, with its README and a button to download it"> | <img src="assets/screenshots/update.webp" width="284" alt="Favourite apps, one with an update ready and three up to date"> |
-|:---|:---|:---|
-| **Find.** By category or by search. New apps show up by themselves. | **Install.** Colony takes the file for your system, and checks its signature if it has one. | **Update.** One app, or all of them at once. Colony updates itself, and goes back if the swap fails. |
+**Find.** By category or by search. New apps show up by themselves.
+
+<img src="assets/screenshots/find.webp" width="880" alt="A search for steam in Colony, with two of the results: each app has its icon, a description, its platforms and whether it is installed">
+
+**Install.** Colony takes the file for your system. It checks the signature if the app has one.
+
+<img src="assets/screenshots/page.webp" width="880" alt="The page of Grape in Colony, with its README and a button to download it">
+
+**Update.** One app, or all of them at once. Colony updates itself too. If that fails, it keeps the version you had.
+
+<img src="assets/screenshots/update.webp" width="880" alt="Two favourite apps in Colony: orCAL has an update from v0.4.5 to v0.4.6, Raven is up to date">
 
 <br>
 
@@ -73,8 +81,8 @@ chmod +x colony-linux && ./colony-linux
 xattr -d com.apple.quarantine colony-macos    # on macOS only
 ```
 
-The Linux file needs glibc 2.39 or newer. Colony is developed and used on Linux;
-the Windows and macOS builds are tested far less.
+The Linux file needs glibc 2.39 or newer: Ubuntu 24.04, Debian 13, Fedora 40 or
+a later version.
 
 `paru -S colony-git` builds the latest commit, and so does `cargo build --release`
 in a clone, with Rust 1.100 or newer and a C compiler. An AUR install is updated
