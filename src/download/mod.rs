@@ -11,6 +11,6 @@ mod launcher;
 mod verify;
 
 pub(crate) use files::ensure_safe_component;
-pub(crate) use http::{build_url, web_url};
+pub(crate) use http::{build_url, page_link, web_url};
 pub use install::{download_release_asset, AssetInstall};
 pub use launcher::{apply_launcher_update, download_launcher_asset, launcher_is_system_managed};

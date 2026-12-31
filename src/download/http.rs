@@ -464,6 +464,32 @@ pub(crate) fn web_url(raw: &str) -> Option<String> {
     Some(parsed.into())
 }
 
+/// Where a link in the README of `repo_url` leads, resolved as GitHub does it:
+/// from the README's own address, a leading `/` being the root of the
+/// repository.
+///
+/// A relative link stays on GitHub. One that names another host (`//host/x`,
+/// `\\host\x`) or another scheme is refused, as [`web_url`] refuses it.
+pub(crate) fn page_link(repo_url: &str, raw: &str) -> Option<String> {
+    if let Some(url) = web_url(raw) {
+        return Some(url);
+    }
+    if raw.trim().is_empty() {
+        return None;
+    }
+    let repo_url = repo_url.trim_end_matches('/');
+    let readme = reqwest::Url::parse(&format!("{repo_url}/blob/HEAD/README.md")).ok()?;
+    let target = match raw.strip_prefix('/') {
+        Some(path) if !path.starts_with(['/', '\\']) => path,
+        _ => raw,
+    };
+    let url = readme.join(target).ok()?;
+    if url.host() != readme.host() {
+        return None;
+    }
+    web_url(url.as_str())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -700,6 +726,54 @@ mod tests {
         ] {
             assert!(web_url(bad).is_none(), "{bad:?} must be refused");
         }
+    }
+
+    /// Regression: every relative link of a README did nothing when clicked,
+    /// `#installation` on the platform badge first of all.
+    #[test]
+    fn links_inside_a_readme_lead_to_its_repository() {
+        let repo = "https://github.com/Project-Colony/Eidos";
+        for (link, page) in [
+            ("#installation", "/blob/HEAD/README.md#installation"),
+            ("LICENSE", "/blob/HEAD/LICENSE"),
+            (
+                "docs/guide/tools.md#proton",
+                "/blob/HEAD/docs/guide/tools.md#proton",
+            ),
+            ("/docs/README.md", "/blob/HEAD/docs/README.md"),
+            ("../../releases/latest", "/releases/latest"),
+        ] {
+            assert_eq!(
+                page_link(repo, link),
+                Some(format!("{repo}{page}")),
+                "{link}"
+            );
+        }
+        assert_eq!(
+            page_link(repo, "https://example.com/a").as_deref(),
+            Some("https://example.com/a")
+        );
+    }
+
+    #[test]
+    fn a_readme_link_cannot_leave_for_another_scheme_or_host() {
+        let repo = "https://github.com/Project-Colony/Eidos";
+        for bad in [
+            "file:///home/user/.local/share/applications/colony-app.desktop",
+            "FILE:/etc/passwd",
+            "//198.51.100.7/share/setup.exe",
+            "/\\198.51.100.7/share/setup.exe",
+            "\\\\198.51.100.7\\share\\setup.exe",
+            "java\nscript:alert(1)",
+            "steam://run/1",
+            "mailto:a@b.c",
+            "",
+            "   ",
+        ] {
+            assert_eq!(page_link(repo, bad), None, "{bad:?} must be refused");
+        }
+        // No page is open: a relative link has nothing to start from.
+        assert_eq!(page_link("", "LICENSE"), None);
     }
 
     /// The WHATWG parser strips tabs, newlines and leading control characters
