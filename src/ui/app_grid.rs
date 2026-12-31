@@ -12,23 +12,38 @@ use crate::ui::theme::{self, Palette};
 /// Filled circle from the embedded Nerd Font: the dot in front of a status.
 const DOT: &str = "\u{f111}";
 
-/// One-line card summary from a repo description: skip Markdown headings, blank
-/// lines, badge rows and the HTML that centres a README's header, take the first real sentence line (README first lines
-/// are often just "# ProjectName"), and strip light inline Markdown so the card
-/// shows plain prose, not `**bold**` / `[text](url)`.
+/// One-line card summary from a README: its first sentence of prose. Headings,
+/// badge rows and the HTML that centres a header are skipped, the lines a
+/// paragraph is wrapped into are joined, and light inline Markdown is dropped so
+/// the card shows plain text, not `**bold**` / `[text](url)`.
 fn card_summary(desc: &str) -> String {
-    let line = desc
+    let is_prose = |l: &&str| {
+        !l.is_empty()
+            && !l.starts_with('#')
+            && !l.starts_with('<')
+            && !l.starts_with("![")
+            && !l.starts_with("[![")
+    };
+    let paragraph: Vec<&str> = desc
         .lines()
-        .map(|l| l.trim())
-        .find(|l| {
-            !l.is_empty()
-                && !l.starts_with('#')
-                && !l.starts_with('<')
-                && !l.starts_with("![")
-                && !l.starts_with("[![")
-        })
-        .unwrap_or("");
-    strip_inline_markdown(line)
+        .map(str::trim)
+        .skip_while(|l| !is_prose(l))
+        .take_while(is_prose)
+        .collect();
+    first_sentence(&strip_inline_markdown(&paragraph.join(" "))).to_string()
+}
+
+/// `text` up to its first full stop, exclamation or question mark that ends a
+/// sentence: the next word starts with a capital, so "e.g. this" goes on.
+fn first_sentence(text: &str) -> &str {
+    for (i, mark) in text.match_indices(['.', '!', '?']) {
+        let end = i + mark.len();
+        let next = text[end..].strip_prefix(' ').and_then(|t| t.chars().next());
+        if next.is_some_and(char::is_uppercase) {
+            return &text[..end];
+        }
+    }
+    text
 }
 
 /// Drop `*` / `_` emphasis and `` ` `` code marks, and reduce `[text](url)` (and
@@ -761,5 +776,22 @@ mod tests {
         assert_eq!(card_summary(readme), "A fast, local image viewer.");
         assert_eq!(card_summary("Plain `text` first."), "Plain text first.");
         assert_eq!(card_summary("<div>\n</div>"), "");
+    }
+
+    /// Regression: only the first line was taken, so a wrapped sentence stopped
+    /// in the middle: "asks before a program reaches the".
+    #[test]
+    fn a_wrapped_sentence_is_taken_whole() {
+        let readme = "# Firewall\n\nA firewall that asks before a program reaches the\n\
+                      network, and remembers. It has a tray icon.\n\nMore text.";
+        assert_eq!(
+            card_summary(readme),
+            "A firewall that asks before a program reaches the network, and remembers."
+        );
+        assert_eq!(
+            card_summary("A client, e.g. for chat, from v0.1.0 on\n## Next"),
+            "A client, e.g. for chat, from v0.1.0 on"
+        );
+        assert_eq!(card_summary("One. Two."), "One.");
     }
 }

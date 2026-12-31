@@ -19,7 +19,10 @@ on Linux, Windows and macOS.
 
 <div align="center">
 
-<img src="assets/screenshots/window.webp" width="880" alt="Colony's window: the categories in a sidebar, a search field, and one card per app with its icon, what it does, its platforms and whether it is installed">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/window.webp">
+  <img src="assets/screenshots/window-light.webp" width="880" alt="Colony's window: the categories in a sidebar, a search field, and one card per app with its icon, what it does, its platforms and whether it is installed">
+</picture>
 
 </div>
 
@@ -31,15 +34,11 @@ the applications already on your computer. You need no account.
 
 **Find.** By category or by search. New apps show up by themselves.
 
-<img src="assets/screenshots/find.webp" width="880" alt="A search for steam in Colony, with two of the results: each app has its icon, a description, its platforms and whether it is installed">
-
 **Install.** Colony takes the file for your system. It checks the signature if the app has one.
-
-<img src="assets/screenshots/page.webp" width="880" alt="The page of Grape in Colony, with its README and a button to download it">
 
 **Update.** One app, or all of them at once. Colony updates itself too. If that fails, it keeps the version you had.
 
-<img src="assets/screenshots/update.webp" width="880" alt="Two favourite apps in Colony: orCAL has an update from v0.4.5 to v0.4.6, Raven is up to date">
+<img src="assets/screenshots/page.webp" width="880" alt="The page of Grape in Colony, with its README and a button to download it">
 
 <br>
 
