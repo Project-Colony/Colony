@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.2](https://github.com/Project-Colony/Colony/compare/v0.12.1...v0.12.2) (2027-01-01)
+
+
+### Fixes
+
+* **deps:** bump zbus from 5.19.2 to 5.19.3 ([#140](https://github.com/Project-Colony/Colony/issues/140)) ([7fbe095](https://github.com/Project-Colony/Colony/commit/7fbe095b98a125c073e22418eabf0fdd21b19738))
+
 ## [0.12.1](https://github.com/Project-Colony/Colony/compare/v0.12.0...v0.12.1) (2026-12-31)
 
 
